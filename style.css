@@ -1,0 +1,251 @@
+/* 全体のスタイル */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    text-align: center;
+}
+
+h1 {
+    color: #2c3e50;
+}
+
+h2 {
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* コンテナとセクション */
+#setup-section, #past-matches-section {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#game-section {
+    max-width: 1200px; /* 選手リストの分、幅を広げる */
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex; /* Flexboxでレイアウト */
+}
+
+.game-main-content {
+    display: flex;
+    flex-grow: 1;
+}
+
+#player-selection-pane {
+    width: 200px; /* 左ペインの幅 */
+    padding-right: 20px;
+    border-right: 1px solid #eee;
+    overflow-y: auto; /* 選手が多い場合にスクロール */
+    max-height: 600px; /* 最大高さ */
+}
+
+#player-selection-pane h3 {
+    margin-top: 0;
+    text-align: left;
+}
+
+.player-btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 5px;
+    background-color: #e0f2f7; /* 選手ボタンのデフォルト色 */
+    color: #333;
+    border: 1px solid #b2ebf2;
+    text-align: left;
+}
+
+.player-btn:hover {
+    background-color: #b2ebf2;
+}
+
+.player-btn.selected {
+    background-color: #3498db; /* 選択された選手ボタンの色 */
+    color: white;
+    font-weight: bold;
+    border-color: #2980b9;
+}
+
+.game-controls-and-actions {
+    flex-grow: 1;
+    padding-left: 20px;
+}
+
+.team-setup {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.team-setup > div {
+    width: 45%;
+}
+
+/* フォーム要素 */
+input[type="text"], input[type="number"], input[type="date"], select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* paddingを含めてwidthを100%に */
+}
+
+#home-player-list input {
+    margin-top: 5px;
+}
+
+/* ボタン */
+button {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #3498db;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+#start-game {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    background-color: #2ecc71;
+}
+
+#start-game:hover {
+    background-color: #27ae60;
+}
+
+/* 試合セクション */
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#timer {
+    font-size: 48px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+#score {
+    font-size: 36px;
+    font-weight: bold;
+    color: #e74c3c;
+    margin: 10px 0;
+}
+
+.game-controls, .action-controls, .log-section, .analysis-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.action-controls h3, .log-section h3, .analysis-section h3 {
+    margin-bottom: 15px;
+}
+
+/* .action-controls select { */
+/*     margin-bottom: 15px; */
+/* } */
+
+.action-btn {
+    margin: 5px;
+    background-color: #5dade2;
+}
+
+.action-btn:hover {
+    background-color: #4b9acb;
+}
+
+.action-btn[data-action="goal"], .action-btn[data-action="7m_goal"] {
+    background-color: #28a745;
+}
+.action-btn[data-action="goal"]:hover, .action-btn[data-action="7m_goal"]:hover {
+    background-color: #218838;
+}
+
+.action-btn[data-action="opponent_goal"] {
+    background-color: #dc3545;
+}
+.action-btn[data-action="opponent_goal"]:hover {
+    background-color: #c82333;
+}
+
+#export-csv, #show-analysis {
+    margin-top: 10px;
+    background-color: #95a5a6;
+}
+#export-csv:hover, #show-analysis:hover {
+    background-color: #7f8c8d;
+}
+
+/* アクションログテーブル */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* シュート位置ボタン */
+#shot-position-buttons {
+    margin-bottom: 15px;
+}
+
+.shot-position-btn {
+    margin: 3px;
+    padding: 8px 12px;
+    background-color: #a0d9e0; /* 少し薄い青 */
+    color: #333;
+    border: 1px solid #88c0c7;
+}
+
+.shot-position-btn:hover {
+    background-color: #88c0c7;
+}
+
+.shot-position-btn.selected {
+    background-color: #3498db; /* 選択されたら濃い青 */
+    color: white;
+    font-weight: bold;
+    border-color: #2980b9;
+}

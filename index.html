@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ハンドボール スコアシート</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>ハンドボール スコアシート</h1>
+
+    <!-- 設定セクション -->
+    <div id="setup-section">
+        <h2>試合設定</h2>
+        <div class="team-setup">
+            <div>
+                <h3>自チーム</h3>
+                <input type="text" id="home-team-name" placeholder="チーム名">
+                <div id="home-player-list">
+                    <input type="text" class="player-name" placeholder="選手名 #1">
+                </div>
+                <button id="add-home-player">選手追加</button>
+            </div>
+            <div>
+                <h3>相手チーム</h3>
+                <input type="text" id="away-team-name" placeholder="チーム名">
+            </div>
+        </div>
+
+        <div class="team-management">
+            <h3>登録済みチーム</h3>
+            <select id="registered-teams-select">
+                <option value="">-- チームを選択 --</option>
+            </select>
+            <button id="load-team-btn">選択したチームを読み込む</button>
+            <button id="save-team-btn">現在のチームを保存</button>
+            <button id="delete-team-btn">選択したチームを削除</button>
+        </div>
+
+        <div class="game-duration-setup">
+            <h3>試合時間（分）</h3>
+            <input type="number" id="match-duration" value="30" min="1">
+        </div>
+
+        <div class="match-date-setup">
+            <h3>試合日付</h3>
+            <input type="date" id="match-date">
+        </div>
+
+        <button id="start-game">試合開始</button>
+    </div>
+
+    <!-- 試合中セクション -->
+    <div id="game-section" style="display:none;">
+        <div class="game-header">
+            <h2 id="game-title"></h2>
+            <div id="timer">00:00</div>
+            <div id="score">0 - 0</div>
+        </div>
+
+        <div class="game-main-content">
+            <div id="player-selection-pane">
+                <h3>選手選択</h3>
+                <!-- 選手ボタンはJSで動的に追加 -->
+            </div>
+
+            <div class="game-controls-and-actions">
+                <div class="game-controls">
+                    <button id="timer-control">タイマー開始</button>
+                    <button id="reset-timer">リセット</button>
+                    <button id="end-match-btn">試合終了 & 結果保存</button>
+                </div>
+
+                <div class="action-controls">
+                    <h3>アクション記録</h3>
+                    <div id="shot-position-buttons">
+                        <button class="shot-position-btn" data-position="9m外">9m外</button>
+                        <button class="shot-position-btn" data-position="ポスト">ポスト</button>
+                        <button class="shot-position-btn" data-position="サイド">サイド</button>
+                        <button class="shot-position-btn" data-position="45度">45度</button>
+                        <button class="shot-position-btn" data-position="中央">中央</button>
+                        <button class="shot-position-btn" data-position="その他">その他</button>
+                    </div>
+                    <button class="action-btn" data-action="goal">ゴール</button>
+                    <button class="action-btn" data-action="7m_goal">7mスローゴール</button>
+                    <button class="action-btn" data-action="miss">シュートミス</button>
+                    <button class="action-btn" data-action="save">セーブ</button>
+                    <button class="action-btn" data-action="foul">ファウル</button>
+                    <button class="action-btn" data-action="yellow_card">警告</button>
+                    <button class="action-btn" data-action="red_card">退場</button>
+                    <hr>
+                    <button class="action-btn" data-action="opponent_goal">相手チーム ゴール</button>
+                </div>
+
+                <div class="log-section">
+                    <h3>アクションログ</h3>
+                    <table id="action-log">
+                        <thead>
+                            <tr>
+                                <th>時間</th>
+                                <th>チーム</th>
+                                <th>選手</th>
+                                <th>アクション</th>
+                                <th>シュート位置</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- ログはここに追加される -->
+                        </tbody>
+                    </table>
+                    <button id="export-csv">CSV出力</button>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3>スコア分析</h3>
+                    <button id="show-analysis">分析表示</button>
+                    <div id="analysis-result">
+                        <canvas id="shot-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 過去の試合結果セクション -->
+    <div id="past-matches-section" class="section" style="display:block;">
+        <h2>過去の試合結果</h2>
+        <select id="past-matches-select">
+            <option value="">-- 試合を選択 --</option>
+        </select>
+        <button id="view-match-result-btn">試合結果を表示</button>
+        <button id="delete-match-result-btn">選択した試合を削除</button>
+        <div id="match-result-display"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
